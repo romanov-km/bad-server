@@ -319,7 +319,7 @@ export const createOrder = async (
             payment,
             phone,
             email,
-            comment: comment || validator.escape(comment),
+            comment: comment ? validator.escape(comment) : '',
             customer: userId,
             deliveryAddress: address,
         })
