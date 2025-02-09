@@ -1,8 +1,10 @@
 import { NextFunction, Request, Response } from 'express'
 import { FilterQuery } from 'mongoose'
+import { safeLimit, safePage } from '../middlewares/pagination'
 import NotFoundError from '../errors/not-found-error'
 import Order from '../models/order'
 import User, { IUser } from '../models/user'
+
 
 // TODO: Добавить guard admin
 // eslint-disable-next-line max-len
@@ -116,8 +118,8 @@ export const getCustomers = async (
 
         const options = {
             sort,
-            skip: (Number(page) - 1) * Number(limit),
-            limit: Number(limit),
+            skip: (Number(safePage(page)) - 1) * Number(safeLimit(limit)),
+            limit: Number(safeLimit(limit)),
         }
 
         const users = await User.find(filters, null, options).populate([
@@ -137,15 +139,15 @@ export const getCustomers = async (
         ])
 
         const totalUsers = await User.countDocuments(filters)
-        const totalPages = Math.ceil(totalUsers / Number(limit))
+        const totalPages = Math.ceil(totalUsers / Number(safeLimit(limit)))
 
         res.status(200).json({
             customers: users,
             pagination: {
                 totalUsers,
                 totalPages,
-                currentPage: Number(page),
-                pageSize: Number(limit),
+                currentPage: Number(safePage(page)),
+                pageSize: Number(safeLimit(limit)),
             },
         })
     } catch (error) {

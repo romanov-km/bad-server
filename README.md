@@ -2,6 +2,10 @@ https://github.com/romanov-km/bad-server
 
 # Проектная работа "WebLarek. Плохой сервер.", спринт 17
 
+## https://github.com/romanov-km/bad-server
+## Романов Кирилл, 8 когорта
+## курс Фулстек-разработчик
+
 ## Подготовка к работе
 1. Склонировать репозиторий
 2. Запустить docker
